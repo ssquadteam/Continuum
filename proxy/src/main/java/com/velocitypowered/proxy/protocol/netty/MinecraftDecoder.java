@@ -30,6 +30,7 @@ import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.handler.codec.CorruptedFrameException;
+import io.netty.util.ReferenceCountUtil;
 import io.netty.util.collection.IntObjectHashMap;
 import io.netty.util.collection.IntObjectMap;
 
@@ -106,6 +107,7 @@ public class MinecraftDecoder extends ChannelInboundHandlerAdapter {
       }
 
       if (buf.isReadable()) {
+        ReferenceCountUtil.release(packet);
         throw handleOverflow(packet, buf.readerIndex(), buf.writerIndex());
       }
       if (BandwidthContext.hasInboundSample(ctx)) {
