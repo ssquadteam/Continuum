@@ -474,7 +474,7 @@ public class BackendPlaySessionHandler implements MinecraftSessionHandler {
               resultedAddress = originalAddress;
             }
             this.playerConnection.write(new TransferPacket(
-                    resultedAddress.getHostName(), resultedAddress.getPort()));
+                resultedAddress.getHostString(), resultedAddress.getPort()));
           }
         }, playerConnection.eventLoop());
 
